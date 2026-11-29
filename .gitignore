@@ -6,3 +6,5 @@ __pycache__/
 db.sqlite3
 *.log
 .DS_Store
+portfolio_backup.json
+portfolio_data.json
