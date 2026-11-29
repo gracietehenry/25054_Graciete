@@ -168,4 +168,4 @@ LOGGING = {
         'handlers': ['console'],
         'level': 'ERROR',
     },
-}ZeroDivisionError
+}
