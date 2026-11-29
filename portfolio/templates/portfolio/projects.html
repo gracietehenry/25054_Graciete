@@ -1,0 +1,61 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Projects | My Portfolio{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">My Projects</h1>
+        <p class="text-muted">Some of my works and projects</p>
+    </div>
+
+    <div class="row">
+
+        {% for project in projects %}
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                {% if project.image %}
+                <img src="{{ project.image.url }}" class="card-img-top" style="height: 220px; object-fit: cover;"
+                    alt="{{ project.title }}">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h4 class="fw-bold text-primary">
+                        {{ project.title }}
+                    </h4>
+
+                    <p>{{ project.description }}</p>
+
+                    <p class="text-muted">
+                        Technology: {{ project.technology }}
+                    </p>
+
+                    {% if project.project_url %}
+                    <a href="{{ project.project_url }}" target="_blank" class="btn btn-primary">
+                        View Project
+                    </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                No projects available yet.
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

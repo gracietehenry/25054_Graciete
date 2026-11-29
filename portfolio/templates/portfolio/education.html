@@ -1,0 +1,52 @@
+
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Education | My Portfolio{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">My Education</h1>
+        <p class="text-muted">My educational background</p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        {% for edu in educations %}
+        <div class="col-md-8 mb-4">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold text-primary">
+                        {{ edu.school }}
+                    </h4>
+
+                    <h5>{{ edu.degree }}</h5>
+
+                    <p class="text-muted">
+                        {{ edu.start_year }} - {{ edu.end_year }}
+                    </p>
+
+                    <p>{{ edu.description|linebreaks }}</p>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <div class="col-md-8">
+            <div class="alert alert-info text-center">
+                No education information available yet.
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

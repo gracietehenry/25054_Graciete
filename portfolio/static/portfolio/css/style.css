@@ -1,0 +1,215 @@
+/* =========================
+   GENERAL
+========================= */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FCE4EC;
+    color: #171017;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background-color: #F8BBD0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #171017 !important;
+    font-weight: bold;
+}
+
+.navbar .nav-link:hover {
+    color: #E75480 !important;
+}
+
+/* =========================
+   ALL TEXT COLORS
+   PINK AND BLACK
+========================= */
+
+body,
+p,
+span,
+label,
+li,
+small,
+strong,
+em,
+div {
+    color: #171017;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #E75480;
+    font-weight: bold;
+}
+
+.text-primary,
+.text-secondary,
+.text-muted,
+.text-info,
+.text-success {
+    color: #E75480 !important;
+}
+
+a {
+    color: #E75480;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #171017;
+}
+
+.card-title,
+.card-text,
+.form-label {
+    color: #171017;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-primary,
+.btn-success,
+.btn-info,
+.btn-outline-dark {
+    background-color: #E75480 !important;
+    border: 2px solid #E75480 !important;
+    color: white !important;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-info:hover,
+.btn-outline-dark:hover {
+    background-color: #171017 !important;
+    border-color: #171017 !important;
+    color: white !important;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background-color: #FFF5F8;
+    border: 2px solid #F8BBD0;
+    border-radius: 18px;
+    color: #171017;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(231, 84, 128, 0.2);
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-control,
+.form-select {
+    border: 1px solid #E75480;
+    border-radius: 10px;
+    color: #171017;
+    background-color: #FFF5F8;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #E75480;
+    box-shadow: 0 0 5px rgba(231, 84, 128, 0.3);
+}
+
+/* =========================
+   IMAGES
+========================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    background-color: #F8BBD0;
+    color: #171017;
+}
+
+/* =========================
+   HOME PAGE
+========================= */
+
+.pink-text,
+.section-title span {
+    color: #E75480;
+}
+
+.pink-button {
+    background-color: #E75480;
+    color: white !important;
+    border: 2px solid #E75480;
+    border-radius: 30px;
+    padding: 12px 28px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.pink-button:hover {
+    background-color: #171017;
+    border-color: #171017;
+    color: white !important;
+}
+
+.black-button {
+    background-color: #171017;
+    color: white !important;
+    border: 2px solid #171017;
+    border-radius: 30px;
+    padding: 12px 28px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.black-button:hover {
+    background-color: #E75480;
+    border-color: #E75480;
+    color: white !important;
+}
+
+.pink-card {
+    background-color: #FFF5F8;
+    border: 2px solid #F8BBD0;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.pink-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(231, 84, 128, 0.2);
+}

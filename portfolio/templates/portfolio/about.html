@@ -1,0 +1,163 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}About Me | My Portfolio{% endblock %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+<style>
+    .about-page {
+        background: linear-gradient(135deg, #FFF9FB, #FCE4EC);
+        padding: 65px 0;
+        min-height: 80vh;
+    }
+
+    .about-photo {
+        width: 100%;
+        max-width: 320px;
+        height: 430px;
+        object-fit: cover;
+        border-radius: 100px 25px 25px 25px;
+        box-shadow: 0 8px 25px rgba(214, 51, 132, 0.15);
+    }
+
+    .about-welcome {
+        color: #C72F70;
+        font-family: 'Playfair Display', serif;
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .about-subtitle {
+        color: #E75480;
+        font-family: 'Playfair Display', serif;
+        font-size: 19px;
+        margin-bottom: 22px;
+    }
+
+    .about-description {
+        color: #33212A;
+        font-size: 15px;
+        line-height: 1.9;
+        text-align: justify;
+    }
+
+    .about-tags {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+        margin-bottom: 25px;
+    }
+
+    .about-tag {
+        background: #F4B8CE;
+        color: #FFFFFF;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .about-quote {
+        background: #F9D9E5;
+        border-left: 5px solid #D63384;
+        border-radius: 12px;
+        padding: 18px;
+        color: #33212A;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .about-button {
+        display: inline-block;
+        background: #E75480;
+        color: white !important;
+        text-decoration: none;
+        padding: 12px 28px;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .about-button:hover {
+        background: #171017;
+        color: white !important;
+    }
+
+    @media (max-width: 768px) {
+        .about-page {
+            padding: 35px 15px;
+        }
+
+        .about-photo {
+            width: 250px;
+            height: 330px;
+            margin-bottom: 30px;
+        }
+
+        .about-welcome {
+            font-size: 32px;
+        }
+    }
+</style>
+
+<section class="about-page">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- LEFT: PHOTO -->
+            <div class="col-md-5 text-center mb-4 mb-md-0">
+
+                <img src="/media/profile/about.jpeg" class="about-photo" alt="About Me Photo">
+
+            </div>
+
+            <!-- RIGHT: INFORMATION -->
+            <div class="col-md-7">
+
+                <h1 class="about-welcome">
+                    Welcome
+                </h1>
+
+                <h4 class="about-subtitle">
+                    About Me
+                </h4>
+
+                <p class="about-description">
+                    {% if profile %}
+                    {{ profile.about|linebreaksbr }}
+                    {% else %}
+                    Welcome to my personal portfolio.
+                    I am an Informatics student interested
+                    in technology and web development.
+                    {% endif %}
+                </p>
+
+                <!-- SKILLS / INTEREST TAGS -->
+                <div class="about-tags">
+                    <span class="about-tag">Informatics</span>
+                    <span class="about-tag">Web Development</span>
+                    <span class="about-tag">Technology</span>
+                </div>
+
+                <!-- QUOTE -->
+                <div class="about-quote">
+                    "Every experience is an opportunity to learn,
+                    grow, and create something meaningful."
+                </div>
+
+                <a href="{% url 'contact' %}" class="about-button">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
