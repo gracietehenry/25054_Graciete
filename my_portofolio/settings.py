@@ -27,6 +27,18 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.1.63']
+
+RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+   
+CSRF_TRUSTED_ORIGINS = []
+
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    )
 # Application definition
 
 INSTALLED_APPS = [
@@ -69,6 +81,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'my_portofolio.wsgi.application'
 
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -77,11 +90,21 @@ DATABASES = {
         'PASSWORD': os.getenv('DB_PASSWORD'),
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
-        'OPTIONS': {
-            'charset': 'utf8mb4',
+      'OPTIONS': {
+    'charset': 'utf8mb4',
+    **(
+        {
+            'ssl': {
+                'ca': str(BASE_DIR / 'certs' / 'isrgrootx1.pem'),
+            }
+        }
+        if os.getenv('DB_HOST') not in ('localhost', '127.0.0.1')
+        else {}
+         ),
         },
     }
 }
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
